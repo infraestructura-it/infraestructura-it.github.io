@@ -163,6 +163,7 @@ Correo de contacto en toda la web: `proyectosing@infraestructura-it.com` (antes 
 ### v3.4 — 2026-12-19
 - **feat:** Hero de la home con marca protagonista: wordmark INFRA/ESTRUCTURA/-IT, píldora brillante `infraestructura-it.com` y logo IIT-CORE grande dentro de un anillo de neón cyan (`.brand`, `.brand-mark`, `.ring`)
 - **feat:** Logo del nav a 40px en las 7 páginas
+- **feat:** Wordmark del hero fluido: `.brand-text` es contenedor (`container-type: inline-size`) y el título usa `16.4cqi` para llenar siempre el ancho de su columna; columnas 1fr 1fr con el logo
 - **style:** Tipografía de títulos `Syne` → `Space Grotesk` en las 7 páginas; tamaños de títulos (clamp ≥1.8rem) reducidos un 30%
 
 ### v3.3 — 2026-12-19
