@@ -82,25 +82,90 @@
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:image" content="https://infraestructura-it.com/assets/og-image.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style id="sn-css">
+    /* ── NAV UNIFICADO (igual en todas las páginas) ── */
+    .sn { position: sticky; top: 0; z-index: 200; background: rgba(8,11,16,.72); backdrop-filter: saturate(160%) blur(16px); -webkit-backdrop-filter: saturate(160%) blur(16px); border-bottom: 1px solid rgba(30,45,66,.7); font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .sn-in { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .sn-logo { display: flex; align-items: center; gap: .55rem; font-family: 'Syne', system-ui, sans-serif; font-size: 1rem; font-weight: 700; color: #e2e8f0; text-decoration: none; letter-spacing: 0; text-transform: none; }
+    .sn-logo img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid #2a3d57; box-shadow: 0 0 18px rgba(0,212,255,.25); }
+    .sn-logo span { color: #00d4ff; }
+    .sn-links { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; align-items: center; }
+    .sn-links > li { position: relative; }
+    .sn-links a, .sn-dd-btn { font-family: inherit; font-size: .85rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: #8193ab; text-decoration: none; padding: .4rem .7rem; border-radius: 8px; transition: color .2s, background .2s; background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: .3rem; }
+    .sn-links a:hover, .sn-dd-btn:hover { color: #e2e8f0; background: rgba(255,255,255,.04); }
+    .sn-links a.on, .sn-dd-btn.on { color: #00d4ff; }
+    .sn-dd-btn::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+    .sn-dd { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(6px); min-width: 280px; padding: .5rem; list-style: none; margin: 0; background: rgba(12,18,28,.98); border: 1px solid #2a3d57; border-radius: 14px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.8); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; }
+    .sn-dd::before { content: ''; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+    .sn-links > li:hover .sn-dd, .sn-links > li:focus-within .sn-dd { opacity: 1; visibility: visible; transform: translateX(-50%); }
+    .sn-dd a { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; padding: .6rem .75rem; border-radius: 10px; color: #e2e8f0; }
+    .sn-dd a b { font-weight: 600; font-size: .88rem; display: flex; align-items: center; gap: .5rem; }
+    .sn-dd a b i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); display: inline-block; }
+    .sn-dd a small { color: #8193ab; font-size: .78rem; padding-left: 1rem; }
+    .sn-dd a.on b { color: var(--c); }
+    .sn-right { display: flex; align-items: center; gap: .5rem; }
+    .sn-wa { width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center; color: #25d366; border: 1px solid #2a3d57; transition: border-color .2s, background .2s; }
+    .sn-wa:hover { border-color: #25d366; background: rgba(37,211,102,.08); }
+    .sn-wa svg { width: 18px; height: 18px; fill: currentColor; }
+    .sn-cta { font-family: inherit; font-size: .85rem; font-weight: 600; letter-spacing: 0; text-transform: none; padding: .5rem 1rem; background: #e2e8f0; color: #080b10; text-decoration: none; border-radius: 999px; transition: transform .2s, box-shadow .2s; }
+    .sn-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(0,212,255,.25); }
+    .sn-toggle { display: none; background: none; border: 1px solid #1e2d42; color: #e2e8f0; border-radius: 8px; width: 38px; height: 38px; cursor: pointer; font-size: 1.1rem; place-items: center; }
+    @media (max-width: 920px) {
+      .sn-toggle { display: grid; }
+      .sn-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: .75rem 1.5rem 1.25rem; background: rgba(8,11,16,.98); border-bottom: 1px solid #1e2d42; max-height: calc(100vh - 64px); overflow-y: auto; }
+      .sn-links.open { display: flex; }
+      .sn-links a, .sn-dd-btn { font-size: 1rem; padding: .7rem .5rem; width: 100%; }
+      .sn-dd-btn::after { display: none; }
+      .sn-dd { position: static; transform: none; opacity: 1; visibility: visible; min-width: 0; background: none; border: 0; box-shadow: none; padding: 0 0 .25rem .5rem; }
+      .sn-links > li:hover .sn-dd, .sn-links > li:focus-within .sn-dd { transform: none; }
+      .sn-dd a small { display: none; }
+    }
+    @media (max-width: 600px) { .sn-cta { display: none; } .hero h1 { font-size: 2.1rem; } }
+    /* WhatsApp flotante */
+    .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 300; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px -8px rgba(37,211,102,.7); transition: transform .2s; }
+    .wa-float:hover { transform: scale(1.07); }
+    .wa-float svg { width: 28px; height: 28px; fill: currentColor; }
+  </style>
 </head>
 <body>
 
-<nav>
-  <a href="/index.html" class="nav-logo" aria-label="Infraestructura-IT"><img src="/assets/logo-iit.png" alt="" width="30" height="30" class="nav-logo-img" style="width:30px;height:30px;border-radius:8px;border:1px solid #2a3d57;margin-right:.55rem;vertical-align:middle">Infraestructura-<span style="color:var(--cyan)">IT</span></a>
-  <ul class="nav-links">
-    <li><a href="/index.html">Inicio</a></li>
-    <li><a href="/datacenter.html">Datacenter</a></li>
-    <li><a href="/solar.html">Solar</a></li>
-    <li><a href="/redes.html">Redes</a></li>
-    <li><a href="/iot.html">IoT</a></li>
-    <li><a href="/ia.html" class="active">IA</a></li>
-    <li><a href="/index.html#proyectos">Proyectos</a></li>
-    <li><a href="/casos.html">Casos</a></li>
-    <li><a href="http://infraestructura-it.com/iit-chatbot/" class="nav-chatbot">Chatbot</a></li>
-    <li><a href="https://infraestructura-it.github.io/webcorporativa/">Blog</a></li>
-  </ul>
-  <a href="mailto:contacto@infraestructura-it.com" class="nav-cta">Contacto</a>
-</nav>
+<header class="sn">
+  <div class="sn-in" role="navigation" aria-label="Principal">
+    <a href="/index.html" class="sn-logo" aria-label="Infraestructura-IT — Inicio"><img src="/assets/logo-iit.png" alt="" width="30" height="30"><b style="font-weight:700">Infraestructura-<span>IT</span></b></a>
+    <ul class="sn-links" id="sn-links">
+      <li><button class="sn-dd-btn on" type="button" aria-haspopup="true">Servicios</button>
+        <ul class="sn-dd">
+          <li><a href="/datacenter.html" style="--c:#00d4ff"><b><i></i>Datacenter</b><small>Racks, UPS y DCIM 24/7</small></a></li>
+          <li><a href="/solar.html" style="--c:#f59e0b"><b><i></i>Energía solar</b><small>Off-grid, on-grid e híbrido</small></a></li>
+          <li><a href="/redes.html" style="--c:#10b981"><b><i></i>Redes</b><small>LAN, WAN, WiFi 6 y NGFW</small></a></li>
+          <li><a href="/iot.html" style="--c:#a78bfa"><b><i></i>IoT</b><small>ESP32, MQTT y Grafana</small></a></li>
+          <li><a href="/ia.html" style="--c:#00d4ff" class="on"><b><i></i>IA</b><small>Claude API, RAG y agentes</small></a></li>
+        </ul>
+      </li>
+      <li><a href="/index.html#proyectos">Proyectos</a></li>
+      <li><a href="/casos.html">Casos</a></li>
+      <li><a href="/index.html#proceso">Cómo trabajamos</a></li>
+      <li><a href="/index.html#github">GitHub</a></li>
+      <li><a href="http://infraestructura-it.com/iit-chatbot/">Chatbot</a></li>
+      <li><a href="https://infraestructura-it.github.io/webcorporativa/">Blog</a></li>
+    </ul>
+    <div class="sn-right">
+      <a href="https://wa.me/573502605543?text=Hola%20Infraestructura-IT%2C%20quiero%20informaci%C3%B3n" class="sn-wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zM20.3 3.7A11.8 11.8 0 0 0 12 .2C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6.1-3.5-8.2z"/></svg></a>
+      <a href="mailto:contacto@infraestructura-it.com" class="sn-cta">Hablemos</a>
+      <button class="sn-toggle" id="sn-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sn-links">☰</button>
+    </div>
+  </div>
+</header>
+<a href="https://wa.me/573502605543?text=Hola%20Infraestructura-IT%2C%20quiero%20informaci%C3%B3n" class="wa-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zM20.3 3.7A11.8 11.8 0 0 0 12 .2C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6.1-3.5-8.2z"/></svg></a>
+<script>
+(function () {
+  var t = document.getElementById('sn-toggle'), l = document.getElementById('sn-links');
+  t.addEventListener('click', function () { var o = l.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+  l.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { l.classList.remove('open'); t.setAttribute('aria-expanded', false); }); });
+})();
+</script>
 
 <section class="hero">
   <div class="hero-grid-bg"></div>
@@ -236,7 +301,7 @@
 
 <footer>
   <span>© 2026 Infraestructura-IT · Bogotá, Colombia</span>
-  <span class="foot-social" style="display:inline-flex;gap:1rem"><a href="https://github.com/infraestructura-it" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/infraestructurait/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/infraestructurait/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@infraestructura-it" target="_blank" rel="noopener">YouTube</a></span>
+  <span class="foot-social" style="display:inline-flex;gap:1rem"><a href="https://github.com/infraestructura-it" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/infraestructurait/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/infraestructurait/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@infraestructura-it" target="_blank" rel="noopener">YouTube</a><a href="https://wa.me/573502605543?text=Hola%20Infraestructura-IT%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp</a></span>
   <span><a href="mailto:contacto@infraestructura-it.com">contacto@infraestructura-it.com</a></span>
 </footer>
 </body>
