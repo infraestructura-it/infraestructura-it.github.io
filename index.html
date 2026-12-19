@@ -63,13 +63,7 @@
       font-family: var(--display); font-size: 1rem; font-weight: 700;
       text-decoration: none; color: var(--text);
     }
-    .nav-logo .mark {
-      width: 26px; height: 26px; border-radius: 7px;
-      background: linear-gradient(135deg, var(--cyan), var(--green));
-      display: grid; place-items: center;
-      box-shadow: 0 0 18px rgba(0,212,255,.35);
-    }
-    .nav-logo .mark i { width: 10px; height: 10px; border: 2px solid var(--bg); border-radius: 2px; display: block; }
+    .nav-logo-img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-2); box-shadow: 0 0 18px rgba(0,212,255,.25); }
     .nav-logo .lt { color: var(--text); } .nav-logo .lt span { color: var(--cyan); }
     .nav-links { display: flex; gap: .25rem; list-style: none; }
     .nav-links a {
@@ -275,6 +269,32 @@
     .flow { stroke-dasharray: 4 6; animation: flow 1.2s linear infinite; }
     @keyframes flow { to { stroke-dashoffset: -20; } }
 
+    /* ── GITHUB ── */
+    .gh { display: grid; grid-template-columns: 340px 1fr; gap: 1.25rem; }
+    .gh-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: 1.75rem; }
+    .gh-prof { text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .gh-prof img { width: 132px; height: 132px; border-radius: 22px; border: 1px solid var(--border-2); box-shadow: 0 20px 60px -25px rgba(0,212,255,.6); margin-bottom: 1.1rem; }
+    .gh-prof h3 { font-family: var(--display); font-size: 1.35rem; }
+    .gh-prof .login { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin-bottom: .8rem; }
+    .gh-prof .bio { color: var(--muted); font-size: .9rem; margin-bottom: 1.1rem; }
+    .gh-nums { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1.3rem; }
+    .gh-nums b { display: block; font-family: var(--display); font-size: 1.5rem; color: var(--cyan); line-height: 1; }
+    .gh-nums span { font-size: .75rem; color: var(--muted); }
+    .gh-repos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .gh-repo { display: flex; flex-direction: column; gap: .4rem; text-decoration: none; border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.2rem; background: var(--card); transition: border-color .2s, transform .2s; }
+    .gh-repo:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .gh-repo h4 { font-family: var(--mono); font-size: .9rem; color: var(--cyan); font-weight: 700; word-break: break-word; }
+    .gh-repo p { font-size: .85rem; color: var(--muted); flex: 1; }
+    .gh-meta { display: flex; gap: 1rem; font-size: .75rem; color: var(--dim); font-family: var(--mono); }
+    .gh-meta .lang::before { content: '●'; margin-right: .35rem; color: var(--lc, var(--purple)); }
+    .social { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
+    .social a { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--border-2); color: var(--muted); transition: color .2s, border-color .2s, background .2s; }
+    .social a:hover { color: var(--text); border-color: var(--cyan); background: rgba(0,212,255,.06); }
+    .social svg { width: 18px; height: 18px; fill: currentColor; }
+    .foot .social { justify-content: flex-start; margin-top: 1.1rem; }
+    @media (max-width: 860px) { .gh { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .gh-repos { grid-template-columns: 1fr; } }
+
     /* ── STATS ── */
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--card); }
     .stat { padding: 2rem 1.75rem; border-right: 1px solid var(--border); }
@@ -348,18 +368,22 @@
       html { scroll-behavior: auto; }
     }
   </style>
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:image" content="https://infraestructura-it.com/assets/og-image.png">
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
   <div class="wrap nav-inner">
-    <a href="/index.html" class="nav-logo" aria-label="Infraestructura-IT — Inicio"><span class="mark"><i></i></span><span class="lt">Infraestructura-<span>IT</span></span></a>
+    <a href="/index.html" class="nav-logo" aria-label="Infraestructura-IT — Inicio"><img src="/assets/logo-iit.png" alt="" width="30" height="30" class="nav-logo-img"><span class="lt">Infraestructura-<span>IT</span></span></a>
     <ul class="nav-links" id="navlinks">
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#proyectos" class="hl">Proyectos</a></li>
       <li><a href="/casos.html">Casos</a></li>
       <li><a href="#proceso">Cómo trabajamos</a></li>
+      <li><a href="#github">GitHub</a></li>
       <li><a href="http://infraestructura-it.com/iit-chatbot/">Chatbot</a></li>
       <li><a href="https://infraestructura-it.github.io/webcorporativa/">Blog</a></li>
     </ul>
@@ -606,6 +630,40 @@
   </div>
 </section>
 
+<!-- GITHUB -->
+<section id="github" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">// Código abierto</div>
+      <h2 class="h2">Construimos en público.</h2>
+      <p class="lead">Nuestros repositorios en GitHub, actualizados en vivo desde la cuenta de Infraestructura-IT.</p>
+    </div>
+    <div class="gh">
+      <div class="gh-card gh-prof rv">
+        <img src="/assets/logo-iit.png" alt="Logo IIT-CORE de Infraestructura-IT" id="gh-avatar" width="132" height="132">
+        <h3 id="gh-name">Infraestructura-IT</h3>
+        <div class="login">@infraestructura-it</div>
+        <p class="bio" id="gh-bio">Infraestructura crítica y plataformas propias. Bogotá, Colombia.</p>
+        <div class="gh-nums">
+          <div><b id="gh-repos-n">—</b><span>repositorios</span></div>
+          <div><b id="gh-foll-n">—</b><span id="gh-foll-l">seguidores</span></div>
+        </div>
+        <a href="https://github.com/infraestructura-it" target="_blank" rel="noopener" class="btn btn-g" style="margin-bottom:1.2rem">Ver perfil en GitHub ↗</a>
+        <div class="social">
+          <a href="https://github.com/infraestructura-it" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          <!-- SOCIAL:instagram --><!-- SOCIAL:linkedin --><!-- SOCIAL:youtube -->
+        </div>
+      </div>
+      <div class="gh-repos" id="gh-list">
+        <a class="gh-repo rv" href="https://github.com/infraestructura-it/iit-tunnel-hub" target="_blank" rel="noopener"><h4>iit-tunnel-hub</h4><p>Registro y monitoreo de máquinas conectadas por túneles frp.</p><div class="gh-meta"><span class="lang" style="--lc:#f1e05a">JavaScript</span></div></a>
+        <a class="gh-repo rv" href="https://github.com/infraestructura-it/electrolineras" target="_blank" rel="noopener"><h4>electrolineras</h4><p>Gestión y facturación de cargadores eléctricos DC con OCPP.</p><div class="gh-meta"><span class="lang" style="--lc:#3178c6">TypeScript</span></div></a>
+        <a class="gh-repo rv" href="https://github.com/infraestructura-it/iit-ordenes-servicio-v2" target="_blank" rel="noopener"><h4>iit-ordenes-servicio-v2</h4><p>Sistema de órdenes de servicio con Supabase, roles y protocolos.</p><div class="gh-meta"><span class="lang" style="--lc:#e34c26">HTML</span></div></a>
+        <a class="gh-repo rv" href="https://github.com/infraestructura-it/infraestructura-it.github.io" target="_blank" rel="noopener"><h4>infraestructura-it.github.io</h4><p>Este sitio web: HTML, CSS y JS sin frameworks.</p><div class="gh-meta"><span class="lang" style="--lc:#e34c26">HTML</span></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- STATS -->
 <section style="padding-top:0">
   <div class="wrap">
@@ -654,8 +712,12 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a href="/index.html" class="nav-logo"><span class="mark"><i></i></span><span class="lt">Infraestructura-<span>IT</span></span></a>
+        <a href="/index.html" class="nav-logo"><img src="/assets/logo-iit.png" alt="" width="30" height="30" class="nav-logo-img"><span class="lt">Infraestructura-<span>IT</span></span></a>
         <p>Infraestructura crítica y plataformas propias para empresas en Colombia. Bogotá, desde 2016.</p>
+        <div class="social">
+          <a href="https://github.com/infraestructura-it" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          <!-- SOCIAL:instagram --><!-- SOCIAL:linkedin --><!-- SOCIAL:youtube -->
+        </div>
       </div>
       <div><h5>Servicios</h5><ul><li><a href="/datacenter.html">Datacenter</a></li><li><a href="/solar.html">Solar</a></li><li><a href="/redes.html">Redes</a></li><li><a href="/iot.html">IoT</a></li><li><a href="/ia.html">IA</a></li></ul></div>
       <div><h5>Proyectos</h5><ul><li><a href="#proyectos">ZeroTier Hub</a></li><li><a href="https://github.com/infraestructura-it/iit-tunnel-hub">Tunnel Hub</a></li><li><a href="https://github.com/infraestructura-it/electrolineras">Electrolineras</a></li><li><a href="https://infraestructura-it.github.io/iit-ordenes-servicio-v2/">Órdenes de Servicio</a></li></ul></div>
@@ -694,6 +756,29 @@ document.documentElement.classList.add('js');
   for (let i = 0; i < 24; i++) { const d = document.createElement('div'); d.className = 'cc' + (Math.random() > .5 ? ' on' : ''); cg.appendChild(d); }
   const cells = cg.children;
   if (!reduce) setInterval(() => { const c = cells[Math.floor(Math.random() * cells.length)]; c.classList.toggle('lit'); }, 300);
+
+
+  // GitHub en vivo (API pública; si falla queda el contenido estático)
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const DESC = {
+    'infraestructura-it.github.io': 'Este sitio web: HTML, CSS y JS sin frameworks.',
+    'iit-tunnel-hub': 'Acceso remoto por túneles frp, sin abrir puertos.',
+    'electrolineras': 'Gestión y facturación de cargadores eléctricos DC con OCPP.',
+    'iit-ordenes-servicio-v2': 'Órdenes de servicio con Supabase, roles y protocolos.',
+    'webcorporativa': 'Blog corporativo de Infraestructura-IT.'
+  };
+  const LC = { JavaScript:'#f1e05a', TypeScript:'#3178c6', Python:'#3572A5', HTML:'#e34c26', CSS:'#563d7c', PowerShell:'#012456', Shell:'#89e051', 'C++':'#f34b7d', C:'#555555', Go:'#00ADD8' };
+  fetch('https://api.github.com/users/infraestructura-it').then(r => r.ok ? r.json() : Promise.reject()).then(u => {
+    if (u.bio) document.getElementById('gh-bio').textContent = u.bio;
+    document.getElementById('gh-repos-n').textContent = u.public_repos;
+    if (u.followers >= 10) document.getElementById('gh-foll-n').textContent = u.followers;
+    else if (u.created_at) { document.getElementById('gh-foll-n').textContent = new Date(u.created_at).getFullYear(); document.getElementById('gh-foll-l').textContent = 'en GitHub desde'; }
+  }).catch(() => {});
+  fetch('https://api.github.com/users/infraestructura-it/repos?sort=pushed&per_page=12').then(r => r.ok ? r.json() : Promise.reject()).then(rs => {
+    rs = rs.filter(r => !r.fork && !r.archived).sort((a, b) => !!(b.description || DESC[b.name]) - !!(a.description || DESC[a.name])).slice(0, 6);
+    if (!rs.length) return;
+    document.getElementById('gh-list').innerHTML = rs.map(r => `<a class="gh-repo in" href="${esc(r.html_url)}" target="_blank" rel="noopener"><h4>${esc(r.name)}</h4><p>${esc(r.description || DESC[r.name] || 'Proyecto de Infraestructura-IT.')}</p><div class="gh-meta">${r.language ? `<span class="lang" style="--lc:${LC[r.language] || '#a78bfa'}">${esc(r.language)}</span>` : ''}<span>★ ${r.stargazers_count}</span><span>${new Date(r.pushed_at).toLocaleDateString('es-CO', { month: 'short', year: 'numeric' })}</span></div></a>`).join('');
+  }).catch(() => {});
 
   // terminal del hero
   const lines = [
