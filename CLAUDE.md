@@ -154,9 +154,15 @@ Todas las páginas usan el mismo `<header class="sn">` (clases `sn-*`, CSS en `<
 
 WhatsApp: `https://wa.me/573502605543` (nav, botón flotante `.wa-float` y footers).
 
+Apps en línea (tarjetas "Abrir app" en #github y #proyectos, y footer): ZeroTier Hub `https://hubzt.infraestructura-it.com` · Tunnel Hub `https://hub.infraestructura-it.com` · Órdenes de Servicio `https://infraestructura-it.github.io/iit-ordenes-servicio-v2/` · Electrolineras `https://cargador.infraestructura-it.com`.
+
 Correo de contacto en toda la web: `proyectosing@infraestructura-it.com` (antes contacto@).
 
 ## Historial de cambios
+
+### v3.3 — 2026-12-19
+- **feat:** Sección GitHub con las 4 plataformas destacadas (botón "Abrir app" a su dominio + enlace al repo) y debajo 4 repos recientes en vivo
+- **feat:** Botón "Abrir app" en las tarjetas de #proyectos y enlaces del footer a las apps en línea
 
 ### v3.2 — 2026-12-19
 - **feat:** Nav superior idéntico en las 7 páginas, con desplegable de servicios y menú móvil
