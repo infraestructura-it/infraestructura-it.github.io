@@ -162,7 +162,7 @@ Correo de contacto en toda la web: `proyectosing@infraestructura-it.com` (antes 
 
 ### v3.6 — 2026-12-19
 - **style:** Las 5 páginas de servicio usan la plantilla de la portada: fuente Inter en el texto y Space Grotesk en títulos, hero centrado con orbes, tarjetas redondeadas, botones tipo píldora, CTA y footer iguales a la home. Cada página conserva su color de acento en `--ac`
-- **style:** Logo grande del hero de la home 30% más pequeño (`.brand-mark` 364px; 224px en móvil)
+- **style:** Logo grande del hero de la home 30% más pequeño (`.brand-mark` 364px; 224px en móvil) y luego otro 30% (255px; 160px en móvil)
 
 ### v3.5 — 2026-12-19
 - **feat:** `casos.html` con la misma presentación de la portada: hero con orbes y degradado, stats, tarjetas de caso estilo `.proj` (borde con color por línea), CTA y footer completo con redes
