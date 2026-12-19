@@ -288,6 +288,23 @@
     .gh-repo p { font-size: .85rem; color: var(--muted); flex: 1; }
     .gh-meta { display: flex; gap: 1rem; font-size: .75rem; color: var(--dim); font-family: var(--mono); }
     .gh-meta .lang::before { content: '●'; margin-right: .35rem; color: var(--lc, var(--purple)); }
+    .gh-right { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+    .gh-app { position: relative; border-color: color-mix(in srgb, var(--ac) 35%, var(--border)); }
+    .gh-app:hover { border-color: var(--ac); }
+    .gh-app h4 a { color: var(--text); text-decoration: none; font-family: var(--display); font-size: 1.1rem; }
+    .gh-app h4 a:hover { color: var(--ac); }
+    .gh-app-top { display: flex; justify-content: space-between; align-items: center; }
+    .gh-live { font-family: var(--mono); font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; color: var(--green); display: inline-flex; align-items: center; gap: .35rem; }
+    .gh-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+    .gh-btn { color: var(--muted); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); }
+    .gh-btn:hover { color: var(--text); border-color: var(--border-2); }
+    .gh-btn svg { width: 14px; height: 14px; fill: currentColor; }
+    .gh-priv { font-family: var(--mono); font-size: .65rem; color: var(--dim); border: 1px solid var(--border); border-radius: 999px; padding: .1rem .5rem; }
+    .gh-open { align-self: flex-start; margin-top: .4rem; font-size: .82rem; font-weight: 600; text-decoration: none; color: var(--bg); background: var(--ac); padding: .4rem .85rem; border-radius: 999px; transition: transform .2s; }
+    .gh-open:hover { transform: translateY(-1px); }
+    .gh-more-h { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-top: .5rem; }
+    .gh-repos-sm .gh-repo { padding: .85rem 1rem; }
+    .gh-repos-sm .gh-repo p { font-size: .8rem; }
     .social { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
     .social a { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--border-2); color: var(--muted); transition: color .2s, border-color .2s, background .2s; }
     .social a:hover { color: var(--text); border-color: var(--cyan); background: rgba(0,212,255,.06); }
@@ -581,7 +598,7 @@
           </ul>
           <div class="proj-foot">
             <div class="tags" style="margin:0"><span class="tag">Python</span><span class="tag">AWS EC2</span><span class="tag">ZeroTier</span><span class="tag">WireGuard</span></div>
-            <div class="proj-links"><a class="plink muted" href="mailto:proyectosing@infraestructura-it.com?subject=Demo%20ZeroTier%20Hub">Solicitar demo</a></div>
+            <div class="proj-links"><a class="plink" href="https://hubzt.infraestructura-it.com" target="_blank" rel="noopener">Abrir app ↗</a><a class="plink muted" href="mailto:proyectosing@infraestructura-it.com?subject=Demo%20ZeroTier%20Hub">Solicitar demo</a></div>
           </div>
         </div>
       </article>
@@ -615,7 +632,7 @@
           </ul>
           <div class="proj-foot">
             <div class="tags" style="margin:0"><span class="tag">Node.js 22</span><span class="tag">frp</span><span class="tag">SQLite</span><span class="tag">Docker</span></div>
-            <div class="proj-links"><a class="plink" href="https://github.com/infraestructura-it/iit-tunnel-hub" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+            <div class="proj-links"><a class="plink" href="https://hub.infraestructura-it.com" target="_blank" rel="noopener">Abrir app ↗</a><a class="plink muted" href="https://github.com/infraestructura-it/iit-tunnel-hub" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
           </div>
         </div>
       </article>
@@ -649,7 +666,7 @@
           </ul>
           <div class="proj-foot">
             <div class="tags" style="margin:0"><span class="tag">NestJS</span><span class="tag">Next.js 14</span><span class="tag">OCPP</span><span class="tag">Passkeys</span></div>
-            <div class="proj-links"><a class="plink" href="https://github.com/infraestructura-it/electrolineras" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+            <div class="proj-links"><a class="plink" href="https://cargador.infraestructura-it.com" target="_blank" rel="noopener">Abrir app ↗</a><a class="plink muted" href="https://github.com/infraestructura-it/electrolineras" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
           </div>
         </div>
       </article>
@@ -699,7 +716,7 @@
     <div class="sec-head rv">
       <div class="eyebrow">// Código abierto</div>
       <h2 class="h2">Construimos en público.</h2>
-      <p class="lead">Nuestros repositorios en GitHub, actualizados en vivo desde la cuenta de Infraestructura-IT.</p>
+      <p class="lead">Nuestras plataformas en línea y el código detrás de ellas. Los repositorios recientes se leen en vivo desde GitHub.</p>
     </div>
     <div class="gh">
       <div class="gh-card gh-prof rv">
@@ -720,11 +737,39 @@
           <a href="https://wa.me/573502605543?text=Hola%20Infraestructura-IT%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zM20.3 3.7A11.8 11.8 0 0 0 12 .2C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6.1-3.5-8.2z"/></svg></a>
         </div>
       </div>
+      <div class="gh-right">
       <div class="gh-repos" id="gh-list">
-        <a class="gh-repo rv" href="https://github.com/infraestructura-it/iit-tunnel-hub" target="_blank" rel="noopener"><h4>iit-tunnel-hub</h4><p>Registro y monitoreo de máquinas conectadas por túneles frp.</p><div class="gh-meta"><span class="lang" style="--lc:#f1e05a">JavaScript</span></div></a>
-        <a class="gh-repo rv" href="https://github.com/infraestructura-it/electrolineras" target="_blank" rel="noopener"><h4>electrolineras</h4><p>Gestión y facturación de cargadores eléctricos DC con OCPP.</p><div class="gh-meta"><span class="lang" style="--lc:#3178c6">TypeScript</span></div></a>
-        <a class="gh-repo rv" href="https://github.com/infraestructura-it/iit-ordenes-servicio-v2" target="_blank" rel="noopener"><h4>iit-ordenes-servicio-v2</h4><p>Sistema de órdenes de servicio con Supabase, roles y protocolos.</p><div class="gh-meta"><span class="lang" style="--lc:#e34c26">HTML</span></div></a>
-        <a class="gh-repo rv" href="https://github.com/infraestructura-it/infraestructura-it.github.io" target="_blank" rel="noopener"><h4>infraestructura-it.github.io</h4><p>Este sitio web: HTML, CSS y JS sin frameworks.</p><div class="gh-meta"><span class="lang" style="--lc:#e34c26">HTML</span></div></a>
+        <div class="gh-repo gh-app rv" style="--ac:#00d4ff">
+          <div class="gh-app-top"><span class="gh-live">En línea</span><span class="gh-priv">Privado</span></div>
+          <h4><a href="https://hubzt.infraestructura-it.com" target="_blank" rel="noopener">ZeroTier Hub</a></h4>
+          <p>Redes privadas ZeroTier multi-cliente: redes, equipos y rutas desde un panel.</p>
+          <div class="gh-meta"><span class="lang" style="--lc:#3572A5">Python</span><span>hubzt.infraestructura-it.com</span></div>
+          <a class="gh-open" href="https://hubzt.infraestructura-it.com" target="_blank" rel="noopener">Abrir app ↗</a>
+        </div>
+        <div class="gh-repo gh-app rv" style="--ac:#10b981">
+          <div class="gh-app-top"><span class="gh-live">En línea</span><a class="gh-btn" href="https://github.com/infraestructura-it/iit-tunnel-hub" target="_blank" rel="noopener" aria-label="Código de IIT Tunnel Hub en GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+          <h4><a href="https://hub.infraestructura-it.com" target="_blank" rel="noopener">IIT Tunnel Hub</a></h4>
+          <p>Acceso remoto por túneles frp, sin abrir puertos ni IP pública.</p>
+          <div class="gh-meta"><span class="lang" style="--lc:#f1e05a">JavaScript</span><span>hub.infraestructura-it.com</span></div>
+          <a class="gh-open" href="https://hub.infraestructura-it.com" target="_blank" rel="noopener">Abrir app ↗</a>
+        </div>
+        <div class="gh-repo gh-app rv" style="--ac:#a78bfa">
+          <div class="gh-app-top"><span class="gh-live">En línea</span><a class="gh-btn" href="https://github.com/infraestructura-it/iit-ordenes-servicio-v2" target="_blank" rel="noopener" aria-label="Código de Órdenes de Servicio en GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+          <h4><a href="https://infraestructura-it.github.io/iit-ordenes-servicio-v2/" target="_blank" rel="noopener">Órdenes de Servicio</a></h4>
+          <p>Tickets, protocolos de mantenimiento y cotizaciones con IA.</p>
+          <div class="gh-meta"><span class="lang" style="--lc:#e34c26">HTML</span><span>infraestructura-it.github.io</span></div>
+          <a class="gh-open" href="https://infraestructura-it.github.io/iit-ordenes-servicio-v2/" target="_blank" rel="noopener">Abrir app ↗</a>
+        </div>
+        <div class="gh-repo gh-app rv" style="--ac:#f59e0b">
+          <div class="gh-app-top"><span class="gh-live">En línea</span><a class="gh-btn" href="https://github.com/infraestructura-it/electrolineras" target="_blank" rel="noopener" aria-label="Código de Electrolineras en GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+          <h4><a href="https://cargador.infraestructura-it.com" target="_blank" rel="noopener">Electrolineras</a></h4>
+          <p>Gestión y facturación de carga eléctrica DC con OCPP.</p>
+          <div class="gh-meta"><span class="lang" style="--lc:#3178c6">TypeScript</span><span>cargador.infraestructura-it.com</span></div>
+          <a class="gh-open" href="https://cargador.infraestructura-it.com" target="_blank" rel="noopener">Abrir app ↗</a>
+        </div>
+      </div>
+      <div class="gh-more-h">Más repositorios recientes</div>
+      <div class="gh-repos gh-repos-sm" id="gh-recent"><a class="gh-repo" href="https://github.com/infraestructura-it/infraestructura-it.github.io" target="_blank" rel="noopener"><h4>infraestructura-it.github.io</h4><p>Este sitio web: HTML, CSS y JS sin frameworks.</p></a><a class="gh-repo" href="https://github.com/infraestructura-it?tab=repositories" target="_blank" rel="noopener"><h4>Ver todos ↗</h4><p>Todos los repositorios públicos de Infraestructura-IT.</p></a></div>
       </div>
     </div>
   </div>
@@ -789,7 +834,7 @@
         </div>
       </div>
       <div><h5>Servicios</h5><ul><li><a href="/datacenter.html">Datacenter</a></li><li><a href="/solar.html">Solar</a></li><li><a href="/redes.html">Redes</a></li><li><a href="/iot.html">IoT</a></li><li><a href="/ia.html">IA</a></li></ul></div>
-      <div><h5>Proyectos</h5><ul><li><a href="#proyectos">ZeroTier Hub</a></li><li><a href="https://github.com/infraestructura-it/iit-tunnel-hub">Tunnel Hub</a></li><li><a href="https://github.com/infraestructura-it/electrolineras">Electrolineras</a></li><li><a href="https://infraestructura-it.github.io/iit-ordenes-servicio-v2/">Órdenes de Servicio</a></li></ul></div>
+      <div><h5>Proyectos</h5><ul><li><a href="https://hubzt.infraestructura-it.com">ZeroTier Hub</a></li><li><a href="https://hub.infraestructura-it.com">Tunnel Hub</a></li><li><a href="https://cargador.infraestructura-it.com">Electrolineras</a></li><li><a href="https://infraestructura-it.github.io/iit-ordenes-servicio-v2/">Órdenes de Servicio</a></li></ul></div>
       <div><h5>Empresa</h5><ul><li><a href="/casos.html">Casos de éxito</a></li><li><a href="https://infraestructura-it.github.io/webcorporativa/">Blog</a></li><li><a href="http://infraestructura-it.com/iit-chatbot/">Chatbot</a></li><li><a href="mailto:proyectosing@infraestructura-it.com">Contacto</a></li></ul></div>
     </div>
     <div class="foot-bottom">
@@ -841,9 +886,9 @@ document.documentElement.classList.add('js');
     else if (u.created_at) { document.getElementById('gh-foll-n').textContent = new Date(u.created_at).getFullYear(); document.getElementById('gh-foll-l').textContent = 'en GitHub desde'; }
   }).catch(() => {});
   fetch('https://api.github.com/users/infraestructura-it/repos?sort=pushed&per_page=12').then(r => r.ok ? r.json() : Promise.reject()).then(rs => {
-    rs = rs.filter(r => !r.fork && !r.archived).sort((a, b) => !!(b.description || DESC[b.name]) - !!(a.description || DESC[a.name])).slice(0, 6);
-    if (!rs.length) return;
-    document.getElementById('gh-list').innerHTML = rs.map(r => `<a class="gh-repo in" href="${esc(r.html_url)}" target="_blank" rel="noopener"><h4>${esc(r.name)}</h4><p>${esc(r.description || DESC[r.name] || 'Proyecto de Infraestructura-IT.')}</p><div class="gh-meta">${r.language ? `<span class="lang" style="--lc:${LC[r.language] || '#a78bfa'}">${esc(r.language)}</span>` : ''}<span>★ ${r.stargazers_count}</span><span>${new Date(r.pushed_at).toLocaleDateString('es-CO', { month: 'short', year: 'numeric' })}</span></div></a>`).join('');
+    rs = rs.filter(r => !r.fork && !r.archived).sort((a, b) => !!(b.description || DESC[b.name]) - !!(a.description || DESC[a.name])).filter(r => !['iit-tunnel-hub','electrolineras','iit-ordenes-servicio-v2','zerotier-hub'].includes(r.name)).slice(0, 4);
+    if (!rs.length) { document.querySelector('.gh-more-h').style.display = 'none'; return; }
+    document.getElementById('gh-recent').innerHTML = rs.map(r => `<a class="gh-repo in" href="${esc(r.html_url)}" target="_blank" rel="noopener"><h4>${esc(r.name)}</h4><p>${esc(r.description || DESC[r.name] || 'Proyecto de Infraestructura-IT.')}</p><div class="gh-meta">${r.language ? `<span class="lang" style="--lc:${LC[r.language] || '#a78bfa'}">${esc(r.language)}</span>` : ''}<span>★ ${r.stargazers_count}</span><span>${new Date(r.pushed_at).toLocaleDateString('es-CO', { month: 'short', year: 'numeric' })}</span></div></a>`).join('');
   }).catch(() => {});
 
   // terminal del hero
