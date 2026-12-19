@@ -46,7 +46,7 @@ infraestructura-it.github.io/
 | `--dim` | `#334155` | Texto terciario / labels |
 
 **Tipografía:**
-- Display/Headings: `Syne` (Google Fonts) — `font-weight: 800`
+- Display/Headings: `Space Grotesk` (Google Fonts) — `font-weight: 700` (reemplazó a `Syne` en v3.4)
 - Monoespaciado / logo / valores técnicos: `Space Mono`
 - Fallback: `DM Mono, system-ui, sans-serif`
 
@@ -163,6 +163,7 @@ Correo de contacto en toda la web: `proyectosing@infraestructura-it.com` (antes 
 ### v3.4 — 2026-12-19
 - **feat:** Hero de la home con marca protagonista: wordmark INFRA/ESTRUCTURA/-IT, píldora brillante `infraestructura-it.com` y logo IIT-CORE grande dentro de un anillo de neón cyan (`.brand`, `.brand-mark`, `.ring`)
 - **feat:** Logo del nav a 40px en las 7 páginas
+- **style:** Tipografía de títulos `Syne` → `Space Grotesk` en las 7 páginas; tamaños de títulos (clamp ≥1.8rem) reducidos un 30%
 
 ### v3.3 — 2026-12-19
 - **feat:** Sección GitHub con las 4 plataformas destacadas (botón "Abrir app" a su dominio + enlace al repo) y debajo 4 repos recientes en vivo
