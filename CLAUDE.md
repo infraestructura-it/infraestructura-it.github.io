@@ -159,7 +159,7 @@ WhatsApp: `https://wa.me/573502605543` (nav, botón flotante `.wa-float` y foote
 ### v3.2 — 2026-12-19
 - **feat:** Nav superior idéntico en las 7 páginas, con desplegable de servicios y menú móvil
 - **feat:** WhatsApp +57 350 260 5543 en el nav, botón flotante y footers
-- **fix:** Título del hero no se desborda en móvil en las páginas de servicio
+- **fix:** Título del hero (1.75rem en <600px) no se desborda en móvil en las páginas de servicio
 
 ### v3.1 — 2026-12-19
 - **feat:** Logo IIT-CORE de la cuenta de GitHub (`assets/logo-iit.png`) en nav de todas las páginas, footer, favicon, apple-touch-icon y `og-image.png` 1200×630 (issue #4)
