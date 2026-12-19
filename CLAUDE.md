@@ -153,7 +153,8 @@ Cada página tiene `<title>`, `<meta description>` y `<meta keywords>` con térm
 ### v3.1 — 2026-12-19
 - **feat:** Logo IIT-CORE de la cuenta de GitHub (`assets/logo-iit.png`) en nav de todas las páginas, footer, favicon, apple-touch-icon y `og-image.png` 1200×630 (issue #4)
 - **feat:** Sección `#github` en la homepage con perfil y repos en vivo desde la API pública de GitHub (fallback estático si falla). Descripciones de respaldo en el objeto `DESC` del script
-- **feat:** Íconos de redes en la sección GitHub y el footer. Marcadores `<!-- SOCIAL:instagram -->` etc. donde van los enlaces de redes
+- **feat:** Íconos de redes (GitHub, Instagram, LinkedIn, YouTube) en la sección GitHub y el footer de la home; enlaces de texto en el footer de las demás páginas. Marcador `<!-- SOCIAL:whatsapp -->` pendiente
+- **feat:** Schema.org `Organization` con `sameAs` de redes en la home (avance issue #1)
 
 ### v3.0 — 2026-12-19
 - **feat:** `index.html` modernizado: hero con gradiente y terminal animada, bento de servicios con brillo al cursor, menú móvil
