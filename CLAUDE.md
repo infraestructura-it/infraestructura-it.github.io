@@ -150,6 +150,13 @@ Cada página tiene `<title>`, `<meta description>` y `<meta keywords>` con térm
 
 ## Historial de cambios
 
+### v3.0 — 2026-12-19
+- **feat:** `index.html` modernizado: hero con gradiente y terminal animada, bento de servicios con brillo al cursor, menú móvil
+- **feat:** Sección `#proyectos` con plataformas propias: ZeroTier Hub (repo privado → "Solicitar demo"), IIT Tunnel Hub, Electrolineras, Órdenes de Servicio v2
+- **feat:** Enlace "Proyectos" (`/index.html#proyectos`) en el nav de todas las páginas
+- **feat:** `prefers-reduced-motion` respetado en la homepage (issue #8)
+- **chore:** Fuente `Inter` para texto de cuerpo en la homepage
+
 ### v2.3 — 2026-06-26
 - **feat:** `index.html` rediseñado — estilo Supabase: grid 3 cols, cards con ilustraciones animadas por servicio
 - **feat:** Chip parpadeante DC, curva solar animada, pulso IoT, código IA en vivo, timeline Casos
