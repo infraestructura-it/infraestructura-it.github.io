@@ -160,6 +160,9 @@ Correo de contacto en toda la web: `proyectosing@infraestructura-it.com` (antes 
 
 ## Historial de cambios
 
+### v3.5 — 2026-12-19
+- **feat:** `casos.html` con la misma presentación de la portada: hero con orbes y degradado, stats, tarjetas de caso estilo `.proj` (borde con color por línea), CTA y footer completo con redes
+
 ### v3.4 — 2026-12-19
 - **feat:** Hero de la home con marca protagonista: wordmark INFRA/ESTRUCTURA/-IT, píldora brillante `infraestructura-it.com` y logo IIT-CORE grande dentro de un anillo de neón cyan (`.brand`, `.brand-mark`, `.ring`)
 - **feat:** Logo del nav a 40px en las 7 páginas
