@@ -154,6 +154,8 @@ Todas las páginas usan el mismo `<header class="sn">` (clases `sn-*`, CSS en `<
 
 WhatsApp: `https://wa.me/573502605543` (nav, botón flotante `.wa-float` y footers).
 
+Correo de contacto en toda la web: `proyectosing@infraestructura-it.com` (antes contacto@).
+
 ## Historial de cambios
 
 ### v3.2 — 2026-12-19
